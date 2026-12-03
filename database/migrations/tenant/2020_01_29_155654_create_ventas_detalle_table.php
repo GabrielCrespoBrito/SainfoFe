@@ -20,7 +20,7 @@ class CreateVentasDetalleTable extends Migration
 			$table->char('VtaOper', 10)->nullable();
 			$table->string('UniCodi', 10)->nullable();
 			$table->string('DetUnid', 4)->nullable();
-			$table->string('DetCodi', 20)->nullable();
+			$table->string('DetCodi')->nullable();
 			$table->string('DetNomb')->nullable();
 			$table->string('MarNomb', 20)->nullable();
 			$table->float('DetCant')->nullable();
