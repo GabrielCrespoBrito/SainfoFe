@@ -339,7 +339,7 @@ class FacturaSaveRequest extends FormRequest
     
       // @TODO FIXED 
       // if( $this->empresa->empcodi != "009" && ($this->total_cobrado - $this->total_importe) > 0.1  ){
-      if( $this->total_cobrado - $this->total_importe > 0.1  ){
+      if( abs($total_calculado - $total_request) > 0.1  ){
 
         $validator->errors()->add('total', "El total suministrado {$this->total_importe} no coincide con el total correcto calculado ({$totales->total_cobrado})");
         return false;

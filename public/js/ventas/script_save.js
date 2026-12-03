@@ -2575,12 +2575,6 @@ $(document).ready(function (e) {
       pagos: pagos,
     }
 
-    $("tr.seleccionando").each(function (index, dom) {
-      let item_data = JSON.parse($(this).attr('data-info'));
-      console.log("item data", item_data);
-      data.items.push(item_data);
-    });
-
     window.executing_ajax = true;
 
     let funcs = {
