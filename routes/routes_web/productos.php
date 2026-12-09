@@ -67,6 +67,19 @@ Route::middleware('tenant.exists')->group(function () {
       Route::post('update-stock', 'ProductosController@updateStock')->name('update_stock');
 
       Route::get('update-inventarios', 'ProductosController@updateInventarios')->name('update_inventarios');
+
+      // Clasificador UNSPSC
+      Route::prefix('clasificador-unspsc')->name('clasificador_unspsc')->group(function () {
+        Route::get('/', 'ClasificadorUnspscController@index');
+        Route::get('/familias', 'ClasificadorUnspscController@getFamilias')->name('.familias');
+        Route::get('/productos', 'ClasificadorUnspscController@getProductos')->name('.productos');
+        Route::get('/exportar-excel', 'ClasificadorUnspscController@exportExcel')->name('.exportar');
+        Route::post('/importar-excel', 'ClasificadorUnspscController@importExcel')->name('.importar');
+        Route::post('/asignar-manual', 'ClasificadorUnspscController@assignManual')->name('.asignar_manual');
+        Route::get('/sunat/familias', 'ClasificadorUnspscController@searchSunatFamilias')->name('.sunat.familias');
+        Route::get('/sunat/clases', 'ClasificadorUnspscController@searchSunatClases')->name('.sunat.clases');
+        Route::get('/sunat/productos', 'ClasificadorUnspscController@searchSunatProductos')->name('.sunat.productos');
+      });
     });
   });
 });

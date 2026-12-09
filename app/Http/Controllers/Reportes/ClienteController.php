@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Reportes;
 
-use Carbon\Carbon;
 use App\ClienteProveedor;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Grupo;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ReporteMejorClienteRequest;
-use App\Util\PDFGenerator\PDFGenerator;
 use App\Jobs\Reporte\MejoresClientesReportData;
 use App\Util\ExcellGenerator\MejoresClientesExcell;
+use App\Util\PDFGenerator\PDFGenerator;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ClienteController extends Controller
 {
@@ -95,9 +96,9 @@ class ClienteController extends Controller
   {
     ob_clean();
 
-
+    $grupos = $request->grupos == 'todos' ? null : $request->grupos;
     $local_ = $request->local == 'todos' ? null : $request->local;
-    $data_clientes = (new MejoresClientesReportData($request->fecha_desde, $request->fecha_hasta, $local_))->getData();
+    $data_clientes = (new MejoresClientesReportData($request->fecha_desde, $request->fecha_hasta, $local_, $grupos))->getData();
 
     $empresa = get_empresa();
     $data = [
@@ -106,7 +107,8 @@ class ClienteController extends Controller
       'empresa_ruc' => $empresa->ruc(),
       'fecha_desde' => $request->fecha_desde,
       'fecha_hasta' => $request->fecha_hasta,
-      'local' => $local_
+      'local' => $local_,
+      'grupo' => $grupos ? Grupo::find($grupos)->GruNomb : 'Todos'
     ];
 
     if ($request->tipo_reporte == "pdf") {

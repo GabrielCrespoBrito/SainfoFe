@@ -12,5 +12,6 @@
     <li><a href="{{ route('marcas.index') }}"><i class="fa fa-circle-o"></i> Marcas </a></li>
     <li><a href="{{ route('listaprecio.index') }}"><i class="fa fa-circle-o"></i> Lista de precios </a></li>
     <li><a href="{{ route('unidad.index') }}"><i class="fa fa-circle-o"></i> Unidades </a></li>
+    <li><a href="{{ route('productos.clasificador_unspsc') }}"><i class="fa fa-circle-o"></i> Clasificador unspsc </a></li>
   </ul>
 </li>

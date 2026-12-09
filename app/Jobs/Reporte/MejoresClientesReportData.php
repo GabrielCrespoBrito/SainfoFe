@@ -12,7 +12,7 @@ class MejoresClientesReportData
   public $fecha_desde;
   public $fecha_hasta;
   public $local;
-
+  public $grupos;
 
   public function getData()
   {
@@ -24,11 +24,12 @@ class MejoresClientesReportData
     $this->data = $data;
   }
 
-  public function __construct($fecha_desde, $fecha_hasta, $local)
+  public function __construct($fecha_desde, $fecha_hasta, $local, $grupos)
   {
     $this->fecha_desde = $fecha_desde;
     $this->fecha_hasta = $fecha_hasta;
     $this->local = $local;
+    $this->grupos = $grupos;
 
     $this->handle();
   }
@@ -58,6 +59,38 @@ class MejoresClientesReportData
     ->groupBy(['codigo']);
   }
 
+ public function getGroupQuery()
+  {
+
+    $clientes =
+    DB::connection('tenant')->table('prov_clientes')    
+    ->join('ventas_cab', 'ventas_cab.PCCodi', '=', 'prov_clientes.PCCodi')
+    ->join('ventas_detalle', 'ventas_detalle.VtaOper', 'ventas_cab.VtaOper')
+    ->join('unidad', 'unidad.Unicodi', '=', 'ventas_detalle.UniCodi')
+    ->join('productos', 'productos.Id', '=', 'unidad.ID')
+    ->whereBetween('ventas_cab.VtaFvta', [ $this->fecha_desde , $this->fecha_hasta ])
+    ->where('productos.grucodi',  $this->grupos )
+    ->when($this->local, function($query){
+      $query->where('ventas_cab.LocCodi', $this->local);
+    })
+    ->where('ventas_cab.VtaEsta', '!=', 'A' );
+
+    
+    return $clientes
+    ->select(
+      'prov_clientes.PCCodi as codigo',
+      'prov_clientes.PCNomb as nombre',
+      'prov_clientes.PCRucc as documento',
+      'ventas_detalle.DetImpo as importe',
+      'ventas_cab.MonCodi as moneda',
+      'ventas_cab.VtaTCam as tipo_cambio',
+    )
+    ->get()
+    ->groupBy(['codigo']);
+  }
+
+
+
   /**
    * Execute the job.
    *
@@ -65,8 +98,8 @@ class MejoresClientesReportData
    */
   public function handle()
   {
-    $clientes_groups = $this->getQuery();
-
+    $clientes_groups = $this->grupos ? $this->getGroupQuery() : $this->getQuery(); 
+  
     $data = [];
 
     foreach( $clientes_groups as $codigo_cliente => $ventas_cliente ){
@@ -79,7 +112,6 @@ class MejoresClientesReportData
         'documento' => $venta_cliente_first->documento,
         'importe' => 0,
         'cantidad' => $ventas_cliente->count(),
-        // 'cantidad' => 0,
       ];
 
       foreach( $ventas_cliente as $venta ){
@@ -94,6 +126,7 @@ class MejoresClientesReportData
 
       $data[] = $data_cliente;
     }
+
 
     $this->setData(collect($data)->sortByDesc('importe'));
   }
