@@ -155,8 +155,11 @@ class CotizacionAbstractController extends Controller
 
     $count = $documento->items->count();
 
-    foreach ($documento->items as $item) {
+    $documento->items->load(['producto' => function ($query) {
+      $query->withoutGlobalScope('noEliminados');
+    }]);
 
+    foreach ($documento->items as $item) {
 
       $data = [];
       $data['Index'] = (int) $item->DetItem;
