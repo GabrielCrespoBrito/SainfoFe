@@ -46,7 +46,7 @@ class AdminController extends Controller
 	
       case 'permisos':
         Artisan::call('system_task:add_permisos');
-        break;
+      break;
 
       case 'permisos_all':
         ini_set('max_execution_time', '300');
@@ -80,7 +80,12 @@ class AdminController extends Controller
 
       case 'medios_pagos':
         Artisan::call('system_task:actualizar_campo_gd');
-      break;        
+      break; 
+      
+      case 'fix_codigo_productos':
+        Artisan::call('system_task:fix_codigo_productos');
+      break; 
+      
 
       case 'respaldar_base_datos':
         Artisan::call('db:respaldo', ['database' => $request->input('basedatos'), 'guardar_amazon' => $request->input('guardar_amazon', 1)  ]);

@@ -39,6 +39,12 @@ Agregar todos los campos y tablas en la base de datos que hagan falta
     Registros A Empresas las Nuevas formas de pagos registradas en el sistema
 </p>
 
+
+<p>
+    <a href="{{ route('admin.comandos', 'fix_codigo_productos') }}" class="btn btn-primary"> Corregir Codigos de Productos </a>
+    Corregir Productos que tengan un codigo de producto, no valido 
+</p>
+
 <p>
     <a href="{{ route('admin.comandos', 'limpiar_cache') }}" class="btn btn-primary"> Limpiar Cache </a>
 </p>
