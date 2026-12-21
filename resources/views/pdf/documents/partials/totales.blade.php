@@ -112,7 +112,7 @@
             <tr>
                 <td class="total_nombre {{ $total_nombre_class }}">TOTAL.: </td>
                 <td class="total_value {{ $total_value_class }}"> <span class="moneda_abbr">{{ $moneda_abreviatura }}
-                    </span> {{ fixedValue($total, 2) }}</td>
+                    </span> {{ fixedValue($total, $decimalsTotal) }}</td>
             </tr>
 
             @if ($venta_rapida && $showACuenta)
