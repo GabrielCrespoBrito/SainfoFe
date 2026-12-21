@@ -90,6 +90,7 @@
       'total_nombre_class' => 'bold',
       'total_value_class' => 'text-right',
       'decimalsTotal' => $decimales ?? 2,       
+      'decimales' => $decimales ?? 2,       
       ])
 
       @include('pdf.documents.partials.cuentas', [
