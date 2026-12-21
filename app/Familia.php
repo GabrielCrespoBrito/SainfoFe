@@ -27,7 +27,7 @@ class Familia extends Model
   public function deleteSoft()
   {
 
-    $pQty = Producto::where('famcodi' , $this->famCodi )
+    $pQty = Producto::withoutGlobalScope('noEliminados')->where('famcodi' , $this->famCodi )
     ->where('grucodi', $this->gruCodi )
     ->where('empcodi', $this->empcodi  )
     ->count();

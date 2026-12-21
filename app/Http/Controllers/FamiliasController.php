@@ -92,11 +92,6 @@ class FamiliasController extends Controller
     ->first()
     ->deleteSoft();
 
-
-
-    
-
-    
     return response()->json(['data' => 'Familia eliminada exitosamente' , 'last_id' => Familia::last_id($request->id_grupo) ]);
   }
 
