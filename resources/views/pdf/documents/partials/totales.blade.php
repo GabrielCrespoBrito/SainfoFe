@@ -19,7 +19,7 @@
     $anticipo = $venta2->hasAnticipo() ? $venta2->VtaTotalAnticipo : false;
     $total = $venta2->VtaImpo;
     $style = $style ?? '';
-    $decimalsTotal = $decimalsTotal ?? '2';
+    $decimalsTotal = $decimales ?? 2;
 
 @endphp
 
