@@ -7,6 +7,7 @@ $tbody = $tbody ?? '';
 $campoPrecioName = $orden_campos['precio_unitario'] ? 'P.Unit' : 'V.Unit';
 $line_cut = $line_cut ?? false;
 $classTdProducts =  $classTdProducts ?? '';
+$decimals =  $decimals ?? 2;
 
 
 @endphp
@@ -41,7 +42,7 @@ $classTdProducts =  $classTdProducts ?? '';
       <tr>
         <td class="border-bottom-style-dotted border-width-1 {{ $classTdProducts }}">{{ $item->DetCant }}</td>
         <td class="border-bottom-style-dotted border-width-1 text-right {{ $classTdProducts }}">{{ $valuePrecioName }}</td>
-        <td class="border-bottom-style-dotted border-width-1 text-right {{ $classTdProducts }}">{{ decimal($item->DetImpo) }}</td>
+        <td class="border-bottom-style-dotted border-width-1 text-right {{ $classTdProducts }}">{{ decimal($item->DetImpo, $decimals) }}</td>
       </tr>
       @endforeach
     </tbody>
