@@ -89,7 +89,7 @@
       'class_name_table' => '',
       'total_nombre_class' => 'bold',
       'total_value_class' => 'text-right',
-      'decimalsTotal' => $decimales,       
+      'decimalsTotal' => $decimales ?? 2,       
       ])
 
       @include('pdf.documents.partials.cuentas', [
