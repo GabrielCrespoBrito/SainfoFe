@@ -522,7 +522,7 @@ trait VentaMethod
    */
   public function processStatus()
   {
-    switch ($this->statusCode) {
+    switch ($this->VtaFMail) {
       case StatusCode::CODE_0001:
         $this->saveStatus0001();
         break;
@@ -958,10 +958,13 @@ trait VentaMethod
 
   public function isDocumentoSunat()
   {
-    return $this->TidCodi == Venta::FACTURA ||
-    $this->TidCodi == Venta::BOLETA ||
-    $this->TidCodi == Venta::NOTA_CREDITO ||
-    $this->TidCodi == Venta::NOTA_DEBITO;
+    $td = $this->TidCodi;
+    
+    return 
+    $td == Venta::FACTURA       ||
+    $td == Venta::BOLETA        ||
+    $td == Venta::NOTA_CREDITO  ||
+    $td == Venta::NOTA_DEBITO;
   }
 
   public function isAnulable()

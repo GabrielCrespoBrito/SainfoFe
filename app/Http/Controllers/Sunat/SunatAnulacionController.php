@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Sunat;
 
-use App\Venta;
-use App\Resumen;
 use App\Http\Controllers\Controller;
-use App\ModuloMonitoreo\StatusCode\StatusCode;
 use App\Http\Requests\VerificationDocumentoAnulationRequest;
+use App\ModuloMonitoreo\StatusCode\StatusCode;
+use App\Resumen;
+use App\Venta;
+use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class SunatAnulacionController extends Controller
 {
@@ -39,10 +41,19 @@ class SunatAnulacionController extends Controller
     }
 
     else {
-      $documento->updateStatusCode(StatusCode::EXITO_0003['code']);
-      $documento->saveStatus0003();
-      $documento->anularPago();
-      $is_anulado = true;
+
+      DB::connection('tenant')->beginTransaction();
+      
+      try {
+        $documento->updateStatusCode(StatusCode::EXITO_0003['code']);
+        $documento->processStatus();
+        $is_anulado = true;
+        DB::connection('tenant')->commit();
+      }
+      catch (Throwable  $e) {
+        DB::connection('tenant')->rollBack();
+        $is_anulado = false;
+      }
     }
 
     $title = $is_anulado ? 'Anulación exitosa' : 'Anulación con error';
