@@ -2,38 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Sunat;
-use App\Venta;
-use App\Empresa;
-use App\Vendedor;
-use App\GuiaSalida;
-use App\PDFPlantilla;
-use App\GuiaSalidaItem;
-use App\MotivoTraslado;
-use App\SerieDocumento;
 use App\ClienteProveedor;
-use App\Models\Guia\Guia;
-use Illuminate\Http\Request;
+use App\Empresa;
 use App\Events\GuiaHasCreate;
-use App\Mail\GuiaRemisionMail;
-use App\Models\Guia\GuiaIngreso;
-use Yajra\DataTables\DataTables;
-use Illuminate\Support\Facades\DB;
 use App\Events\GuiaSimplyHasCreated;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Cache;
-use App\Http\Requests\GuiaSaveRequest;
-use App\Http\Requests\Guia\StoreSimply;
-use App\Jobs\GuiaSalida\ValidateTicket;
-use App\Http\Requests\Guia\CreateSimply;
-use App\Http\Requests\GuiaUpdateRequest;
-use App\Http\Requests\GuiaAnulacionRequest;
-use App\Http\Requests\GuiaSentSunatRequest;
+use App\GuiaSalida;
+use App\GuiaSalidaItem;
 use App\Http\Controllers\Guia\GuiaController;
+use App\Http\Requests\Guia\CreateSimply;
 use App\Http\Requests\Guia\GuiaDeleteRequest;
-use App\Http\Requests\GuiaSalidaCreateRequest;
-use App\Http\Requests\Guia\GuiaSalidaTrasladoRequest;
 use App\Http\Requests\Guia\GuiaDespachoIngresoRequest;
+use App\Http\Requests\Guia\GuiaSalidaTrasladoRequest;
+use App\Http\Requests\Guia\StoreSimply;
+use App\Http\Requests\GuiaAnulacionRequest;
+use App\Http\Requests\GuiaSalidaCreateRequest;
+use App\Http\Requests\GuiaSaveRequest;
+use App\Http\Requests\GuiaSentSunatRequest;
+use App\Http\Requests\GuiaUpdateRequest;
+use App\Jobs\GuiaSalida\ValidateTicket;
+use App\Mail\GuiaRemisionMail;
+use App\Models\Guia\Guia;
+use App\Models\Guia\GuiaIngreso;
+use App\MotivoTraslado;
+use App\PDFPlantilla;
+use App\SerieDocumento;
+use App\Sunat;
+use App\Vendedor;
+use App\Venta;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
+use Yajra\DataTables\DataTables;
 
 class GuiaSalidaController extends GuiaController
 {
@@ -264,16 +265,31 @@ class GuiaSalidaController extends GuiaController
 
   public function anularGuia(GuiaAnulacionRequest $request, $guia_id)
   {
+    DB::connection('tenant')->beginTransaction();
+
+    
     $guia = GuiaSalida::find($request->guia_id);
+    try {
 
-    // $guia->anular();
-    $guia->anular(true);
-
-    if ($guia->haSidoTrasladada()) {
-      // $guia->guiaIngreso->anular();
-      $guia->guiaIngreso->anular(true);
+      // $guia->anular();
+      $guia->anular(true);
+      
+      if ($guia->haSidoTrasladada()) {
+        $guia->guiaIngreso->anular(true);
+      }
+    
+      DB::connection('tenant')->commit();
     }
-
+    catch (Throwable  $e) {
+      DB::connection('tenant')->rollBack();
+      logger( '@ERROR-ANULAR-GUIA Empresa' . optional($guia)->EmpCodi  );
+      logger($e);
+      notificacion('Error al anular la guia', 'No se podido anular la guia por errores, por favor comunicarse  al soporte tecnico', 'error');
+      return back();
+      
+    }
+     
+      
     notificacion('Acciòn exitosa', 'Se ha anulado la guia satisfactoriamente');
     return back();
   }
