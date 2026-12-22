@@ -62,7 +62,6 @@ class CotizacionSaveRequest extends FormRequest
       'cliente_documento' => 'required',
       'moneda'  => 'required|exists:moneda,moncodi',
 
-      // 'forma_pago' => 'required|exists:condicion,conCodi',
       'vendedor' => 'required',
       'ZonCodi' => 'required',
       'nro_pedido' => '',

@@ -251,6 +251,7 @@ class Cotizacion extends Model
       $c->TidCodi1 = $data['tipo'];
     }
 
+
     $c->CotFVta = $data['fecha_emision'];
     $c->CotFVen = $data['fecha_vencimiento'];
     $c->PcCodi  = $data['cliente_documento'];

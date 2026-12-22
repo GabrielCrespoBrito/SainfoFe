@@ -17,7 +17,7 @@
                 <select name="forma_pago" class="form-control input-sm">
                     @foreach ($forma_pagos as $forma_pago)
                         <option data-dias="{{ $forma_pago->condias }}" value="{{ $forma_pago->conCodi }}"
-                            @if ($create == false) {{ $cotizacion->forma_pago->connomb == $forma_pago->conCodi ? 'selected' : '' }} @endif>
+                            @if ($create == false) {{ $cotizacion->ConCodi == $forma_pago->conCodi ? 'selected' : '' }} @endif>
                             {{ $forma_pago->connomb }}
 
                         </option>
