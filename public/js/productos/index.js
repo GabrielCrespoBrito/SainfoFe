@@ -191,7 +191,7 @@ function calculos() {
 
   let valid = true;
 
-  if( !validar_input_number(costo)  ){
+  if (!validar_input_number(costo)) {
     poner_error(costo);
     valid = false;
   }
@@ -206,7 +206,7 @@ function calculos() {
     valid = false;
   }
 
-  if(!valid){
+  if (!valid) {
     console.log("valores ok", costo_val, utilidad_val, precio_venta_val);
     return;
   }
@@ -342,13 +342,13 @@ function set_data_modal(data) {
   $("[name=porc_com_vend]", form_accion).val(data.porc_com_vend ? data.porc_com_vend : 0);
 
   $("[name=ubicacion]", form_accion).val(data.proubic);
-  
+
   const handleStock = Boolean(Number(data.ProSTem));
 
-  $("#ProSTem").prop('checked', handleStock );
+  $("#ProSTem").prop('checked', handleStock);
 
   const $stockMini = $("[name=stock_minimo]", form_accion)
-  .val(data.Promini);
+    .val(data.Promini);
 
 
   handleStock ? $stockMini.removeAttr('readonly') : $stockMini.attr('readonly', 'readonly')
@@ -537,7 +537,7 @@ function crear_edit() {
 
   let data = formData;
   // loremp-ipsum-odlor-
-  console.log( "data" , data );
+  console.log("data", data);
 
   let accion = tipo_accion_modal();
   // ProSTem
@@ -672,7 +672,7 @@ function eliminar_producto(e) {
   let tr = $(this).parents("tr");
   if (confirm("Esta seguro que desea eliminar?")) {
     let formData = new FormData();
-    formData.append('id', tr.data().ID );
+    formData.append('id', tr.data().ID);
     ajaxs(
       formData,
       url_eliminar,
@@ -696,7 +696,7 @@ function restaurar_producto(e) {
   if (confirm("Esta seguro que desea restaurar?")) {
     let formData = new FormData();
     // formData.append('id', tr.data().ID  tr.find(':eq(0)').text());
-    formData.append('id', tr.data().ID  );
+    formData.append('id', tr.data().ID);
     ajaxs(
       formData,
       url_restaurar,
@@ -871,7 +871,7 @@ function sendFormKardex() {
   let $formReporte = $(".formReporte");
   let fecha_desde = $formReporte.find("[name=fecha_desde]").val();
   let fecha_hasta = $formReporte.find("[name=fecha_hasta]").val();
-  let almacen = $formReporte.find("[name=LocCodi]").val();  
+  let almacen = $formReporte.find("[name=LocCodi]").val();
   $formReporteKardex.find('[name=fecha_desde]').val(fecha_desde)
   $formReporteKardex.find('[name=fecha_hasta]').val(fecha_hasta)
   $formReporteKardex.find('[name=LocCodi]').val(almacen)

@@ -76,6 +76,10 @@
           searchable: false
         },
         {
+          data: 'ProPUVS',
+          searchable: false
+        },
+        {
           data: 'accion',
           searchable: false
         },
@@ -85,7 +89,6 @@
 </script>
 <script src="{{ asset(mix('js/mix/helpers.js')) }}"> </script>
 <script src="{{ asset(mix('js/productos/mix/index.js')) }}"> </script>
-{{-- <script src="{{ asset(mix('js/mix/productos/index.js')) }}"> </script> --}}
 
 @endsection
 
@@ -142,6 +145,7 @@
         <td> Código </td>
         <td> Unidad </td>
         <td> Descripción </td>
+        <td> Precio Venta </td>
         <td> Acciones </td>
       </tr>
     </thead>

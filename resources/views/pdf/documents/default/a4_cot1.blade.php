@@ -61,6 +61,8 @@
   'vendedor_campo_class' => 'bold',
   'vendedor' => $vendedor ?? '',
   'vendedor_nombre' => $vendedor ?? '',
+  'forma_pago' => optional($forma_pago)->connomb ?? '',
+  'forma_pago_campo_class' => 'bold',
   'fecha_emision_campo_nombre' => 'Fecha Emisión: ',
   'fecha_emision_campo_class' => 'bold',
   'fecha_emision' => $fecha_emision_,
