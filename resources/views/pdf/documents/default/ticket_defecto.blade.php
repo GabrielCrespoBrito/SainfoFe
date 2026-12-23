@@ -48,6 +48,7 @@
     'direccion_campo_nombre' => "Dirección",
     'direccion_campo_class' => 'bold',
     'direccion' => $cliente->PCDire,
+    'forma_pago' => null,
   ])
 </div>
 
