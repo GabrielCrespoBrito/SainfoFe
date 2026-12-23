@@ -39,7 +39,7 @@ $vendedor_campo_class = $vendedor_campo_class   ?? '';
 $vendedor_text_class = $vendedor_text_class     ?? '';
 
 // Forma de Pago
-$forma_pago = $forma_pago                           ?? "";
+$fp = $fp                           ?? "";
 $forma_pago_div_class = $forma_pago_div_class       ?? '';
 $forma_pago_campo_nombre = $forma_pago_campo_nombre ?? '';
 $forma_pago_campo_class = $forma_pago_campo_class   ?? '';
@@ -152,14 +152,14 @@ $fecha_emision_text_class = $fecha_emision_text_class ?? '';
 
 
   {{-- Forma Pago  --}}
-  @if($forma_pago)
+  @if($fp)
   <div class="vendedor_div_class {{ $forma_pago_div_class }}">
 
     <span class="forma_pago_campo_class {{ $forma_pago_campo_class }}">
       Forma de pago:
     </span>
 
-    <span class="forma_pago_text {{ $forma_pago_text_class }}"> {{ $forma_pago }} </span>
+    <span class="forma_pago_text {{ $forma_pago_text_class }}"> {{ $fp }} </span>
 
   </div>
   @endif
