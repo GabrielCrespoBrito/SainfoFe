@@ -1924,9 +1924,6 @@ class Empresa extends Model
       ['first_letter' => 'O', 'tidcodi' => '98', 'codigo' => 'tidcodi_98', 'nombre' => 'Ord. Pago', 'serie' => 'O' . $serie, 'defecto' => 0, 'tipo' => 'cotizaciones', 'correlativo' => '0'],
 
       ['first_letter' => 'OC', 'tidcodi' => '99', 'codigo' => 'tidcodi_99', 'nombre' => 'Ord. de Compra', 'serie' => 'OC' .   $serieOrdenCompra, 'defecto' => 0, 'tipo' => 'cotizaciones', 'correlativo' => '0'],
-
-
-
     ];
 
     if ($add_plantillas) {

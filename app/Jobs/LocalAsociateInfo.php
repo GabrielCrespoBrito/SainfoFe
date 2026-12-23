@@ -36,7 +36,15 @@ class LocalAsociateInfo
 
   public function createSeries( $usucodi )
   {
+
     foreach ($this->nuevasSeries as $nuevaSerie) {
+
+      $serieIfExists = SerieDocumento::findSerie($this->empcodi, $nuevaSerie['serie'], $nuevaSerie['tidcodi']);
+
+      $serie = $serieIfExists->first();
+
+      $numero = $serie ? $serie->numcodi :  agregar_ceros($this->request->input($nuevaSerie['codigo']), 6, 0);
+
       $data = [
         'empcodi' => $this->empcodi,
         'usucodi' => $usucodi,
@@ -45,7 +53,7 @@ class LocalAsociateInfo
         'a4_plantilla_id'     => $nuevaSerie['a4_plantilla_id'],
         'a5_plantilla_id'     => $nuevaSerie['a5_plantilla_id'],
         'ticket_plantilla_id' => $nuevaSerie['ticket_plantilla_id'],
-        'numcodi' => agregar_ceros($this->request->input($nuevaSerie['codigo']), 6, 0),
+        'numcodi' => $numero,
         'defecto' => $nuevaSerie['defecto'],
         'loccodi' => $this->loccodi,
         'estado' => 1,

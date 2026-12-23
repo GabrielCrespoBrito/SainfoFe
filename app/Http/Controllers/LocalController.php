@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Requests\LocalRequest;
 use App\SerieDocumento;
 use Illuminate\Support\Facades\Log;
+use Monolog\Logger;
 
 class LocalController extends Controller
 {
